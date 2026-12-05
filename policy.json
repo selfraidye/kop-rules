@@ -1,11 +1,13 @@
 {
-    "version": 4,
+    "version": 5,
     "expires": "2027-01-01T00:00:00Z",
     "mode": "whitelist",
     "domains": [
+        "api-js.datadome.co",
         "faas.shopee.io",
         "gs.amazon.com.tw",
         "ichiba.faq.rakuten.net",
+        "js.datadome.co",
         "lf16-scmcdn.oecstatic.com",
         "order-tools.i.shopee.io",
         "p16-tiktokcdn-com.akamaized.net",
@@ -56,6 +58,7 @@
         "amzn.com",
         "amzn.to",
         "associates-amazon.com",
+        "captcha-delivery.com",
         "etsy.com",
         "etsystatic.com",
         "gum.co",
