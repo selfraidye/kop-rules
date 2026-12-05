@@ -17,8 +17,9 @@
    https://raw.githubusercontent.com/selfraidye/kop-rules/main/rules.json
    ```
 
-此初始化包沿用已有公钥，不需要换路由器密钥。首次导入的 rules.json 是签名示例，
-其中 example.com 仅作格式示范；正式使用请替换为你的业务域名并增加 version。
+当前规则沿用已有公钥，不需要换路由器密钥。`policy.json` 已填写亚马逊电商域名，
+版本为 3，有效期到 2027-01-01 00:00 UTC（北京时间 08:00）。覆盖范围见
+[亚马逊电商规则说明](amazon-commerce.md)。`rules.json` 是对应的签名输出。
 
 ## 日常在 GitHub 编辑
 
@@ -27,7 +28,7 @@ Actions 绿色通过后，等待路由器定时更新，或在后台点击“更
 
 ```json
 {
-    "version": 2,
+    "version": 4,
     "expires": "2027-01-01T00:00:00Z",
     "mode": "whitelist",
     "domains": ["api.example.com"],
