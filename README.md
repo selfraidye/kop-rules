@@ -17,13 +17,16 @@
    https://raw.githubusercontent.com/selfraidye/kop-rules/main/rules.json
    ```
 
-当前规则沿用已有公钥，不需要换路由器密钥。版本为 5，包含亚马逊、Etsy、Gumroad、
+当前规则沿用已有公钥，不需要换路由器密钥。版本为 6，包含亚马逊、Etsy、Gumroad、
 TikTok Shop、Shopee 台湾站、Rakuten 日本站和 Temu，以及 Etsy 的 DataDome 验证依赖，
-共 20 个精确主机名、63 个域名后缀。有效期到 2027-01-01 00:00 UTC（北京时间 08:00）。覆盖范围见
+共 26 个精确主机名、63 个域名后缀。有效期到 2027-01-01 00:00 UTC（北京时间 08:00）。覆盖范围见
 [亚马逊说明](amazon-commerce.md)和[受限电商平台说明](restricted-commerce.md)。
 `rules.json` 是对应的签名输出。CR660x r5 已预填本仓库公钥和地址，无需重新刷机。
 版本 5 修正验证码请求直连，更新后退出并重新打开浏览器，避免复用更新前的连接。
 具体原因及验证范围见 [Etsy 验证页面修复](etsy-challenge.md)。
+版本 6 补充 Rakuten 验证和 TikTok 卖家页面依赖，见 [页面依赖](commerce-dependencies.md)。
+最新固件仅为绑定 MAC 的白名单/GitHub 流量使用代理；未绑定设备和其他域名直连。
+这项分流行为需要升级固件，单独更新 rules.json 不会改变旧固件的拒绝逻辑。
 
 ## 日常在 GitHub 编辑
 
@@ -32,7 +35,7 @@ Actions 绿色通过后，等待路由器定时更新，或在后台点击“更
 
 ```json
 {
-    "version": 6,
+    "version": 7,
     "expires": "2027-01-01T00:00:00Z",
     "mode": "whitelist",
     "domains": ["api.example.com"],
