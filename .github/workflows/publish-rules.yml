@@ -1,0 +1,46 @@
+name: Publish signed rules
+
+on:
+    push:
+        branches: [main]
+        paths:
+            - policy.json
+            - public-key.txt
+            - requirements.txt
+            - scripts/**
+            - .github/workflows/publish-rules.yml
+    workflow_dispatch:
+
+permissions:
+    contents: write
+
+concurrency:
+    group: publish-signed-rules
+    cancel-in-progress: false
+
+jobs:
+    publish:
+        runs-on: ubuntu-24.04
+        timeout-minutes: 5
+        steps:
+            -   name: Check out the current main branch
+                uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+                with:
+                    ref: main
+            -   name: Install signing dependency
+                run: python3 -m pip install --disable-pip-version-check -r requirements.txt
+            -   name: Validate and sign policy
+                env:
+                    RULES_SIGNING_KEY: ${{ secrets.RULES_SIGNING_KEY }}
+                run: python3 scripts/publish_rules.py
+            -   name: Publish rules.json
+                run: |
+                    if git diff --quiet -- rules.json && git ls-files --error-unmatch rules.json; then
+                        echo "Signed rules are already current."
+                        exit 0
+                    fi
+                    git config user.name "github-actions[bot]"
+                    git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+                    git add -- rules.json
+                    git commit -m "chore(rules): publish verified policy for router updates"
+                    git push origin HEAD:main

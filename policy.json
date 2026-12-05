@@ -1,0 +1,9 @@
+{
+    "version": 1,
+    "expires": "2027-01-01T00:00:00Z",
+    "mode": "whitelist",
+    "domains": ["api.example.com"],
+    "suffixes": ["example.com"],
+    "china_cidrs": [],
+    "blocked_dns": []
+}

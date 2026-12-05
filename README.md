@@ -1,0 +1,49 @@
+# kop-rules
+
+供 Karma 路由器获取的签名白名单。日常只编辑 `policy.json`；GitHub Actions 自动签名并提交
+`rules.json`。不要手动改 rules.json 的 payload/signature。
+
+## 首次启用
+
+1. 将初始化包内的文件放在此仓库根目录，包括 `.github/workflows/publish-rules.yml`。
+2. 打开仓库 Settings → Secrets and variables → Actions → New repository secret。
+   名称填写 `RULES_SIGNING_KEY`，值粘贴运维电脑 `private/rules-signing.pem` 的完整内容，
+   包含 BEGIN/END 行。私钥只放在 Actions Secret 中，绝不提交成仓库文件。
+3. 在 Actions → Publish signed rules → Run workflow，选择 main 运行一次。
+   工作流需要向 main 提交 rules.json；本配置只声明 contents: write 权限。
+4. 路由器公钥填写 `public-key.txt` 的整行内容。更新地址：
+
+   ```text
+   https://raw.githubusercontent.com/selfraidye/kop-rules/main/rules.json
+   ```
+
+此初始化包沿用已有公钥，不需要换路由器密钥。首次导入的 rules.json 是签名示例，
+其中 example.com 仅作格式示范；正式使用请替换为你的业务域名并增加 version。
+
+## 日常在 GitHub 编辑
+
+打开 policy.json → 点击铅笔 → 修改域名和有效期 → version 加 1 → Commit changes。
+Actions 绿色通过后，等待路由器定时更新，或在后台点击“更新远程白名单”。
+
+```json
+{
+    "version": 2,
+    "expires": "2027-01-01T00:00:00Z",
+    "mode": "whitelist",
+    "domains": ["api.example.com"],
+    "suffixes": ["example.org"],
+    "china_cidrs": [],
+    "blocked_dns": []
+}
+```
+
+`domains` 精确匹配；`suffixes` 包含本域及全部子域。使用小写域名，不写 URL、端口或星号。
+每次修改都增加 version；expires 使用未来 UTC 时间。工作流不会自动延长到期时间。
+GitHub 已由固件固定内置，不必写进这里。已签名规则无需再次刷机即可更新。
+
+如果 Actions 显示缺少 secret，完成首次启用第 2 步再重新运行。
+如果显示 Increase version，增加 policy.json 的 version 后提交。
+坏签名、旧版本和过期规则不会替换路由器已有规则。规则失败时请检查 Actions 日志，
+不要把私钥粘贴到 Issue、评论或日志中。
+
+只有能修改此仓库工作流的人才能管理自动签名；请仅给运维人员写权限。
